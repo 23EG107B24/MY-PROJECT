@@ -5,10 +5,8 @@ const ctrlOthers = require('../controllers/others');
 
 /* Locations pages */
 router.get('/', ctrlLocations.homelist);
-router.get('/location', ctrlLocations.locationInfo);
-
-// ✅ Added static review form route (for testing)
-router.get('/location/review/new', ctrlLocations.addReview);
+router.get('/location/:id', ctrlLocations.locationInfo);          // dynamic id
+router.get('/location/:id/review/new', ctrlLocations.addReview);  // dynamic id for review
 
 /* Other pages */
 router.get('/about', ctrlOthers.about);

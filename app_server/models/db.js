@@ -1,13 +1,19 @@
 // db.js
 const mongoose = require('mongoose');
-require('./locations')
-const dbURI = 'mongodb://atlas-sql-68d0fcbc1e67792a5edbe8e8-cakmil.a.query.mongodb.net/sample_mflix?ssl=true&authSource=admin';
+require('./locations');
+//const dbURI = 'mongodb+srv://msrikruthi24:5buFgfhXaUxfud4D@cluster0.su5hiy1.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
 
-// Connect to MongoDB
-mongoose.connect(dbURI);
+const mongoUri = 'mongodb://atlas-sql-68d0fcbc1e67792a5edbe8e8-cakmil.a.query.mongodb.net/sample_mflix?ssl=true&authSource=admin';
+
+mongoose.connect(mongoUri, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+.then(() => console.log('MongoDB connected'))
+.catch(err => console.error('MongoDB connection error:', err));
 
 mongoose.connection.on('connected', () => {
-  console.log(`Mongoose connected to ${dbURI}`);
+  console.log(`Mongoose connected to ${mongoUri}`);
 });
 mongoose.connection.on('error', err => {
   console.log(`Mongoose connection error: ${err}`);

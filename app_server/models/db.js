@@ -1,7 +1,7 @@
 // db.js
 const mongoose = require('mongoose');
 require('./locations')
-const dbURI = 'mongodb://localhost/Loc8r';
+const dbURI = 'mongodb://atlas-sql-68d0fcbc1e67792a5edbe8e8-cakmil.a.query.mongodb.net/sample_mflix?ssl=true&authSource=admin';
 
 // Connect to MongoDB
 mongoose.connect(dbURI);

@@ -13,7 +13,7 @@ block content
           .card.mb-3
             .card-body
               h4.card-title
-                a(href=`/location/${location.name.toLowerCase().replace(' ', '-')}`)= location.name
+                a(href='/location/#{location._id}')= location.name
                 small.text-muted &nbsp; #{location.distance} away
               p.card-text= location.address
               p
